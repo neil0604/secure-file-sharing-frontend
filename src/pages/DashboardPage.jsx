@@ -2,12 +2,15 @@ import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import apiClient from '../api/axiosConfig';
 import UploadForm from '../components/UploadForm';
+import ShareModal from '../components/ShareModal';
 
 const DashboardPage = () => {
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const { authToken } = useContext(AuthContext);
+  const [shareModalFile, setShareModalFile] = useState(null);
+  const [sharingFile, setSharingFile] = useState(null);
 
   // ✅ The fetchFiles function is now defined at the top level of the component
   const fetchFiles = async () => {
@@ -92,6 +95,9 @@ const handleDownload = async (fileId) => {
 
  return (
     <div>
+
+      {sharingFile && <ShareModal file={sharingFile} onClose={() => setSharingFile(null)} />}
+      
       <h1>Your Dashboard</h1>
        {/* ✅ Add the UploadForm component */}
       <UploadForm onUploadSuccess={fetchFiles} />
@@ -114,6 +120,7 @@ const handleDownload = async (fileId) => {
               <span>{file.originalName}</span>
               {/* ✅ ADD BUTTONS */}
               <div>
+                <button onClick={() => setSharingFile(file)} style={{ marginRight: '0.5rem' }}>Share</button>
                 <button onClick={() => handleDownload(file._id)} style={{ marginRight: '0.5rem' }}>Download</button>
                 <button onClick={() => handleDelete(file._id)} style={{ background: '#552222' }}>Delete</button>
               </div>
