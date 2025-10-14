@@ -1,94 +1,125 @@
 /* src/index.css */
 
-/* Basic Reset and Dark Theme */
+/* 1. Modern Theme & Variables */
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  /* Font Stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  /* Color Palette */
+  --color-background: #1a1b26; /* A deeper, slightly blue-tinted dark */
+  --color-surface: #2e3040;    /* For cards, nav, and input backgrounds */
+  --color-text: #c0caf5;       /* Softer off-white for text */
+  --color-primary: #7aa2f7;   /* A vibrant, friendly blue for accents */
+  --color-primary-hover: #9eceff; /* Lighter shade for hover states */
+  --color-border: #414868;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Spacing */
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+
+  /* Borders */
+  --border-radius: 12px;
 }
 
+/* 2. Basic Reset & Typography */
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text);
+
   display: flex;
-  place-items: center;
-  min-width: 320px;
+  justify-content: center;
+  align-items: center;
   min-height: 100vh;
+  
+  /* Font smoothing for better text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--spacing-lg);
   text-align: center;
 }
 
-/* Form Styling */
+/* 3. Enhanced Navbar Styling */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+}
+
+nav a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none; /* Removed underline by default */
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--color-background);
+  background-color: var(--color-primary-hover);
+}
+
+/* 4. Improved Form Styling */
 form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spacing-md);
   margin-top: 1.5rem;
   align-items: center;
 }
 
 input {
-  width: 250px;
-  padding: 0.8rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  width: 280px;
+  padding: 0.8rem 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
   font-size: 1em;
   font-family: inherit;
-  background-color: #1a1a1a;
-  transition: border-color 0.25s;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder {
+    color: #6a708a;
 }
 
 input:focus {
-  border-color: #646cff;
   outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.3); /* Focus ring for accessibility */
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
+  border-radius: var(--border-radius);
+  border: none;
+  padding: 0.8em 1.5em;
   font-size: 1em;
-  font-weight: 500;
+  font-weight: 600;
   font-family: inherit;
-  background-color: #1a1a1a;
+  color: #fff;
+  background-color: var(--color-primary);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 button:hover {
-  border-color: #646cff;
-}
-
-/* Navbar Styling */
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: #1a1a1a;
-  border-radius: 8px;
-  margin-bottom: 2rem;
-}
-
-nav a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-
-nav a:hover {
-  color: #535bf2;
+  background-color: var(--color-primary-hover);
+  color: var(--color-background);
+  transform: translateY(-2px); /* Subtle lift effect */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
